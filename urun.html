@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ürün | Cansızzade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body data-page="urun">
+<div id="top"></div>
+
+<main class="wrap">
+  <div class="crumbs"><a href="index.html">Anasayfa</a> / <a href="index.html#urunler">Saf Yağlar</a> / <span id="crumbName"></span></div>
+  <section class="pd">
+    <div class="pd-gal">
+      <div class="pd-th"><button class="on" aria-label="Ürün">🧴</button><button aria-label="Hammadde">🌼</button><button aria-label="Analiz">🧪</button><button aria-label="Video">▶️</button></div>
+      <div class="pd-main" id="pdMain"></div>
+    </div>
+    <div class="pd-info">
+      <span class="eyebrow" id="pdLat"></span>
+      <h1 id="pdName"></h1>
+      <div id="pdRate" style="font-size:.9rem"></div>
+      <div class="pd-claims" id="pdClaims"></div>
+      <div class="origin-box" id="pdOrigin"></div>
+      <b style="font-size:.9rem">Boyut seçin</b>
+      <div class="pd-sizes" id="pdSizes"></div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap"><span class="price" style="font-size:2rem" id="pdPrice"></span><span class="unit" id="pdUnit"></span></div>
+      <div class="pd-buy" id="pdBuy">
+        <div class="qty"><button id="qM" aria-label="Azalt">−</button><span id="qtyV" style="min-width:24px;text-align:center">1</span><button id="qP" aria-label="Artır">+</button></div>
+        <button class="btn btn-p" id="pdAdd">Sepete ekle</button>
+        <button class="icon-btn" style="border:1px solid var(--line)" aria-label="Favori">♡</button>
+      </div>
+      <div class="sub" id="subBox"><span id="subChk" style="font-size:1.2rem">☐</span><div><b>Abone ol, %10 kazan</b><br><span style="color:var(--mute)">Her 30 / 60 günde bir otomatik gönderim. İstediğin zaman iptal.</span></div></div>
+      <span class="alarm" id="alarm">🔔 Fiyat düşünce haber ver</span>
+      <div class="perks"><div>🚚 Ücretsiz kargo · en geç <b>2 iş günü</b> içinde kargoda</div><div>🧪 Lot numarasıyla analiz raporu</div><div>🧴 Kararsız mısınız? <a href="index.html#deneme" style="color:var(--olive);font-weight:600">10 ml deneme kitiyle başlayın</a></div><div>💬 Sorunuz mu var? <a href="https://wa.me/905051312190" target="_blank" rel="noopener" style="color:var(--olive);font-weight:600">WhatsApp'tan sorun</a></div></div>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="tabC"></div>
+
+  <section class="sec" style="padding-top:30px">
+    <div class="sec-head"><div><span class="eyebrow">Birlikte iyi gider</span><h2>Bunları da beğenebilirsiniz</h2></div></div>
+    <div class="grid" id="related"></div>
+  </section>
+</main>
+
+<div class="sticky-buy"><div><div class="price" id="stPrice"></div><small style="color:var(--mute)">Ücretsiz kargo</small></div><button class="btn btn-p" id="stAdd">Sepete ekle</button></div>
+<div id="bottom"></div>
+<script src="app.js?v=8"></script>
+</body>
+</html>
