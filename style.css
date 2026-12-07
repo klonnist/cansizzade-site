@@ -418,3 +418,22 @@ nav.menu{gap:18px}nav.menu a{white-space:nowrap}
   .burger{display:grid}
   nav.menu.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--cream);padding:16px 20px;border-bottom:1px solid var(--line)}
 }
+
+/* v3: parti analiz raporu */
+.lab-box{background:var(--gold-l);border-color:#ead9a8}
+.lab-box .lab-v{color:var(--olive-d);font-size:1.05rem}
+.lab-box small{color:var(--mute)}.lab-box a{color:var(--olive);font-weight:600}
+.lab-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lab-head small{color:var(--mute)}
+.lab-wrap{overflow-x:auto}
+.lab{width:100%;border-collapse:collapse;font-size:.9rem}
+.lab th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:8px 10px;border-bottom:2px solid var(--line)}
+.lab td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.lab tr.k td{background:var(--olive-l)}.lab tr.k td:first-child{font-weight:600;color:var(--olive-d)}
+.lab-fn{font-size:.75rem;color:var(--mute);margin-top:8px}
+.lab-info{background:#fff;border:1px solid var(--line);border-left:3px solid var(--olive);border-radius:6px;padding:12px 16px;font-size:.85rem;margin-top:14px}
+.lab-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.lab-lot{display:flex;gap:8px;flex:1;min-width:240px}
+.lab-lot input{flex:1;min-width:0;padding:11px 16px;border-radius:999px;border:1px solid var(--line);font:inherit}
+#pdLotOut{margin-top:12px;border:1px solid var(--line)}
+@media (max-width:560px){.lab th:nth-child(4),.lab td:nth-child(4){display:none}.lab td,.lab th{padding:8px 6px}}

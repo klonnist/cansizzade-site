@@ -353,6 +353,37 @@ const DETAIL = {
     inci:"Olea Europaea Fruit Oil, Hypericum Perforatum Flower Extract",
   }
 };
+/* Parti analiz verisi: TÜM DEĞERLER ÖRNEKTİR, gerçek laboratuvar raporlarıyla değiştirilecek.
+   key: [parametre, sonuç, sınır/referans, yöntem] · cls: satış sınıfı · alg: alerjen · warn: ürüne özel uyarı */
+const LAB_LOT = {lot:"CZ-2611-014", date:"18.11.2026", lab:"[Akredite laboratuvar adı] · TÜRKAK", rep:"[eklenecek]"};
+const LAB = {
+  "sari-kantaron":{cls:"Kozmetik · yalnızca haricen",key:[["Hiperisin (toplam)","38 mg/kg","Bilgi amaçlı","HPLC"],["Bitki / yağ oranı","1 : 5","Üretim kaydı","-"],["Maserasyon süresi","40 gün","Üretim kaydı","-"]],warn:"Uyguladığınız bölgeyi 12 saat boyunca güneşe ve solaryuma maruz bırakmayın; kantaron ışığa duyarlılık yapabilir."},
+  "corek-otu":{cls:"Gıda",key:[["Timokinon","8.400 mg/kg","Lot'a göre değişir","HPLC"],["Linoleik asit (omega-6)","%57","Yağ asitleri içinde","GC"]],warn:"Timokinon ışığa duyarlıdır: şişeyi karanlık ve serin yerde saklayın."},
+  "keten-tohumu":{cls:"Gıda",key:[["Alfa-linolenik asit (omega-3)","53 g / 100 g","Yağ asitleri içinde","GC"]],warn:"Çok hızlı okside olur: buzdolabında saklayın, ısıtmayın, açtıktan sonra 6–8 hafta içinde tüketin."},
+  "nar-cekirdegi":{cls:"Kozmetik",key:[["Punisik asit","%76","Yağ asitleri içinde","GC"]],warn:"Oksidasyona hassastır; serin ve ışık almayan yerde saklayın."},
+  "hindistan-cevizi":{cls:"Gıda · haricen de kullanılabilir",key:[["Laurik asit","%48","Yağ asitleri içinde","GC"]],warn:"24 °C'nin altında katılaşması doğaldır; ılık suda bekleterek sıvılaştırabilirsiniz."},
+  "tatli-badem":{cls:"Kozmetik",key:[["Oleik asit","%68","Yağ asitleri içinde","GC"],["E vitamini (α-tokoferol)","320 mg/kg","Bilgi amaçlı","HPLC"]],alg:"Badem (sert kabuklu yemiş) içerir. Badem alerjisi olanlar kullanmamalıdır."},
+  "kusburnu":{cls:"Kozmetik",key:[["Linoleik asit","%49","Yağ asitleri içinde","GC"],["Alfa-linolenik asit","%22","Yağ asitleri içinde","GC"]],warn:"Hızlı okside olur; açtıktan sonra buzdolabında saklayın."},
+  "ceviz":{cls:"Gıda",key:[["Alfa-linolenik asit (omega-3)","10 g / 100 g","Yağ asitleri içinde","GC"],["Linoleik asit (omega-6)","53 g / 100 g","Yağ asitleri içinde","GC"]],alg:"Ceviz (sert kabuklu yemiş) içerir.",warn:"Isıtmayın; açtıktan sonra buzdolabında saklayın."},
+  "hint":{cls:"Kozmetik · yalnızca haricen",key:[["Risinoleik asit","%88","Yağ asitleri içinde","GC"]],warn:"Yalnızca haricen kullanın, yutmayın. Göz çevresine uygularken göze kaçırmayın."},
+  "jojoba":{cls:"Kozmetik",key:[["Mum esterleri","%97","Teknik olarak yağ değil, sıvı mumdur","GC"]]},
+  "kabak":{cls:"Gıda",key:[["Toplam fitosterol","3.200 mg/kg","Bilgi amaçlı","GC"],["Toplam tokoferol (E vitamini)","460 mg/kg","Bilgi amaçlı","HPLC"]],warn:"Çiğ (kavrulmamış) çekirdekten sıkılır; ısıtmadan tüketin."},
+  "arnika":{cls:"Kozmetik · yalnızca haricen",key:[["Bitki / yağ oranı","1 : 10","Üretim kaydı","-"]],warn:"Yalnızca haricen kullanın. Açık yaraya, tahriş olmuş cilde ve mukozaya sürmeyin. Papatyagillere alerjisi olanlarda alerji yapabilir."},
+  "shea":{cls:"Kozmetik",key:[["Sabunlaşmayan madde","%7,2","Bilgi amaçlı","Gravimetrik"]],warn:"Ham olduğu için renk ve kokusu partiden partiye değişebilir."},
+  "argan":{cls:"Kozmetik",key:[["Toplam tokoferol (E vitamini)","720 mg/kg","Bilgi amaçlı","HPLC"],["Oleik asit","%46","Yağ asitleri içinde","GC"]],warn:"Kavrulmamış çekirdekten sıkılan kozmetik argan yağıdır; gıda olarak kullanılmaz."},
+  "papatya":{cls:"Kozmetik · yalnızca haricen",key:[["Bitki / yağ oranı","1 : 5","Üretim kaydı","-"]],warn:"Papatyagillere (Asteraceae) alerjisi olanlar kullanmamalıdır."},
+  "kakao":{cls:"Gıda",key:[["Erime noktası","35 °C","Bilgi amaçlı","Kapiler"],["Stearik asit","%34","Yağ asitleri içinde","GC"]],warn:"Deodorize edilmemiştir; doğal kakao kokusu taşır."},
+};
+function labRows(p){
+  const L=LAB[p.id]||{key:[]}, pressed=/sıkım/i.test(p.method);
+  return [
+    ...L.key.map(r=>({r,k:true})),
+    {r:["Asit sayısı","1,2 mg KOH/g","≤ 4,0 *","Titrimetrik"]},
+    {r:["Peroksit sayısı","4,1 meq O₂/kg","≤ 15 *","Titrimetrik"]},
+    ...(pressed?[{r:["Sıkım sıcaklığı","≤ 40 °C","Üretim kaydı","-"]}]:[]),
+    {r:["Mikrobiyoloji","Uygun","Mevzuat","-"]},
+  ];
+}
 const NUTR_C=["#c99a2e","#7f9a4e","#3f5a2a"];
 function initProduct(){
   const id=new URLSearchParams(location.search).get("id")||"sari-kantaron"; const p=byId(id)||PRODUCTS[0];
@@ -370,6 +401,8 @@ function initProduct(){
   $("#pdRate").innerHTML=`<b style="color:var(--gold)">★★★★★ ${p.rate}</b> · <a href="#yorum" style="text-decoration:underline">${p.rc} değerlendirme</a> · ${p.stock?`<span style="color:var(--olive);font-weight:600">● Stokta · bugün kargoda</span>`:`<span style="color:var(--red);font-weight:600">● Geçici olarak tükendi</span>`}`;
   $("#pdClaims").innerHTML=d.claims.map(c=>`<div>${c}</div>`).join("");
   $("#pdOrigin").innerHTML=`<span class="ic">📍</span><div><b>Hammadde menşei:</b> ${p.origin}<br><span class="pill ${p.local?"y":"i"}">${p.local?"YERLİ HAMMADDE":"İTHAL HAMMADDE · İstanbul'da şişelenir"}</span></div>`;
+  const L=LAB[p.id]||{key:[]}, k0=L.key[0];
+  $("#pdLab").innerHTML=`<span class="ic">🧪</span><div>${k0&&k0[3]!=="-"?`<b>Bu partide ölçülen:</b> ${k0[0]} <b class="lab-v">${k0[1]}</b>`:`<b>Parti analiz raporu:</b> asitlik, peroksit, mikrobiyoloji`}<br><small>Parti ${LAB_LOT.lot}${k0&&k0[3]!=="-"?" · "+k0[3]:""} · <a href="#tabs" id="labLink">Analiz raporunu gör →</a></small></div>`;
   let idx=p.def, qty=1, sub=false;
   const best=p.sizes.length>2?p.sizes.length-1:-1, sz=$("#pdSizes");
   sz.style.gridTemplateColumns=`repeat(${Math.min(p.sizes.length,5)},1fr)`;
@@ -389,14 +422,25 @@ function initProduct(){
   }
   $("#alarm").onclick=()=>toast("🔔 Fiyat düştüğünde size e-posta ile haber vereceğiz.");
 
-  const tabs=[["tWhat","Ürün hakkında"],["tUse","Nasıl kullanılır?"],...(p.nutr?[["tNutr","Besin değerleri"]]:[]),["tSpec","İçerik & menşe"],["tRev",`Değerlendirmeler (${p.rc})`]];
+  const tabs=[["tWhat","Ürün hakkında"],["tUse","Nasıl kullanılır?"],["tLab","Analiz raporu"],...(p.nutr?[["tNutr","Besin değerleri"]]:[]),["tSpec","İçerik & menşe"],["tRev",`Değerlendirmeler (${p.rc})`]];
   $("#tabs").innerHTML=tabs.map(([t,l],i)=>`<button class="${i?"":"on"}" data-t="${t}" ${t==="tRev"?'id="yorum"':""}>${l}</button>`).join("");
   $("#tabC").innerHTML=tabs.map(([t],i)=>`<div class="tab-c ${i?"":"on"}" id="${t}"></div>`).join("");
   const rcps=RECIPES.filter(r=>r.oils.includes(p.id));
   $("#tWhat").innerHTML=`<p>${d.what}</p><h3>Neden Cansızzade?</h3><ul><li>2015'ten beri Pendik'teki kendi tesisimizde, küçük partiler halinde üretim</li><li>Isıl işlem, rafinasyon ya da katkı yok</li><li>Her partinin analiz raporu şişedeki lot numarasıyla <a href="sertifikalar.html#lot" style="color:var(--olive);font-weight:600">sorgulanabilir</a></li><li>Hammaddenin nereden geldiğini, ithal olsa bile açıkça yazarız</li></ul>
     ${rcps.length?`<h3>Bu yağla tarifler</h3><div style="display:flex;gap:10px;flex-wrap:wrap">${rcps.map(r=>`<a class="chip" href="tarifler.html#${r.id}">${r.emo} ${r.title}</a>`).join("")}</div>`:""}`;
   $("#tUse").innerHTML=`<div class="how">${d.use.map(([t,x])=>`<div><b>${t}</b>${x}</div>`).join("")}</div>
+    ${L.alg?`<div class="warn"><b>Alerjen:</b> ${L.alg}</div>`:""}${L.warn?`<div class="warn"><b>Dikkat:</b> ${L.warn}</div>`:""}
     <div class="warn">Etiket talimatına uyun. Hamilelik, emzirme ya da sürekli ilaç kullanımında uzmanınıza danışın. Bu ürün bir ilaç değildir; hastalıkların önlenmesi veya tedavisi amacıyla kullanılmaz.</div>`;
+  $("#tLab").innerHTML=`<div class="lab-head"><div><b>Parti ${LAB_LOT.lot}</b> · ${/sıkım/i.test(p.method)?"Sıkım":"Üretim"} tarihi ${LAB_LOT.date}<br><small>Laboratuvar: ${LAB_LOT.lab} · Rapor no: ${LAB_LOT.rep}</small></div><span class="pill y">${(L.cls||"").toLocaleUpperCase("tr")}</span></div>
+    <div class="lab-wrap"><table class="lab"><thead><tr><th>Parametre</th><th>Sonuç</th><th>Sınır / referans</th><th>Yöntem</th></tr></thead><tbody>
+    ${labRows(p).map(({r,k})=>`<tr${k?' class="k"':""}><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div>
+    <p class="lab-fn">* Soğuk pres ve natürel yağlar için Codex Alimentarius referans değerleri; Türk Gıda Kodeksi sınırları ayrıca teyit edilecektir.</p>
+    <div class="lab-info">ℹ️ Değerler her parti (lot) için ayrı ölçülür ve partiden partiye değişir. Şişenizin etiketindeki parti numarasıyla kendi şişenizin raporuna ulaşabilirsiniz. Bu değerler bilgi amaçlıdır; sağlık etkisine ilişkin bir iddia taşımaz.</div>
+    <div class="lab-act"><a href="#" class="btn btn-o">📄 Raporu indir (PDF)</a>
+      <form class="lab-lot" id="pdLotForm"><input name="lot" placeholder="Parti no, ör. CZ-2611-014" aria-label="Parti numarası"><button class="btn btn-p">Sorgula</button></form></div>
+    <div class="lot-out" id="pdLotOut"></div>
+    <p class="note">Analiz değerleri, laboratuvar ve parti bilgileri tasarım için örnek gösterimdir.</p>`;
+  bindLot($("#pdLotForm"),$("#pdLotOut"));
   if(p.nutr){ const [sfa,mufa,pufa,o3,o6]=p.nutr, tot=sfa+mufa+pufa, v=[sfa,mufa,pufa];
     $("#tNutr").innerHTML=`<h3 style="margin-top:0">Yağ asidi dağılımı</h3>
       <div class="nutr-bar">${v.map((x,i)=>`<i style="width:${x/tot*100}%;background:${NUTR_C[i]}"></i>`).join("")}</div>
@@ -407,7 +451,7 @@ function initProduct(){
       <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;Omega-3 (ALA)</td><td>${o3<.5?"< 0,5":o3} g</td></tr><tr><td>&nbsp;&nbsp;&nbsp;&nbsp;Omega-6 (LA)</td><td>${o6} g</td></tr>
       <tr><td>Karbonhidrat · Protein · Tuz</td><td>0 g · 0 g · 0 g</td></tr></table>
       <p style="font-size:.8rem;color:var(--mute);margin-top:10px">Tipik değerlerdir; partiye göre değişebilir. Her partinin gerçek yağ asidi profili analiz raporunda yer alır.</p>`; }
-  $("#tSpec").innerHTML=`<table class="spec">${[["Botanik adı",p.lat],["Elde ediliş",p.method],["İçerik (INCI)",d.inci],["Hammadde menşei",p.origin+(p.local?" (yerli)":" (ithal)")],["Üretim & dolum","Kendi tesisimiz, Pendik / İstanbul"],["Raf ömrü","Açılmadan 18–24 ay, açıldıktan sonra 6 ay"],["Saklama","Serin, ışık almayan yerde, ağzı kapalı"+(food?"; açıldıktan sonra buzdolabında":"")],["Ambalaj","Amber cam şişe (10–250 ml), 1 kg PET"],["Kullanım",food?"Gıda ve haricen":"Yalnızca haricen"],["Belgeler",`<a href="sertifikalar.html" style="color:var(--olive);font-weight:600">GMP · Helal · ISO 9001 · ISO 22000 →</a>`]].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>`;
+  $("#tSpec").innerHTML=`<table class="spec">${[["Botanik adı",p.lat],["Elde ediliş",p.method],["İçerik (INCI)",d.inci],["Hammadde menşei",p.origin+(p.local?" (yerli)":" (ithal)")],["Üretim & dolum","Kendi tesisimiz, Pendik / İstanbul"],["Raf ömrü","Açılmadan 18–24 ay, açıldıktan sonra 6 ay"],["Saklama","Serin, ışık almayan yerde, ağzı kapalı"+(food?"; açıldıktan sonra buzdolabında":"")],["Ambalaj","Amber cam şişe (10–250 ml), 1 kg PET"],["Satış sınıfı",L.cls||(food?"Gıda":"Kozmetik")],...(L.alg?[["Alerjen",L.alg]]:[]),["Belgeler",`<a href="sertifikalar.html" style="color:var(--olive);font-weight:600">GMP · Helal · ISO 9001 · ISO 22000 →</a>`]].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>`;
   $("#tRev").innerHTML=`<div style="display:flex;gap:30px;align-items:center;margin-bottom:20px;flex-wrap:wrap"><div><b style="font-family:var(--serif);font-size:3rem;color:var(--olive-d)">${p.rate}</b><div style="color:var(--gold)">★★★★★</div><small>${p.rc} değerlendirme</small></div>
     <div style="flex:1;min-width:200px">${[5,4,3,2,1].map((s,i)=>`<div style="display:flex;gap:8px;align-items:center;font-size:.8rem">${s}★<div class="ship-bar" style="flex:1;margin:0"><i style="width:${[78,14,5,2,1][i]}%;background:var(--gold)"></i></div></div>`).join("")}</div></div>
     ${revHTML()}${POLICY}
@@ -421,6 +465,7 @@ function initProduct(){
   $("#starsIn").onclick=e=>{ const s=+e.target.dataset.s; if(s) $$("#starsIn span").forEach((x,i)=>x.classList.toggle("on",i<s)); };
   $$("#tabs button").forEach(b=>b.onclick=()=>{ $$("#tabs button").forEach(x=>x.classList.toggle("on",x===b)); $$(".tab-c").forEach(c=>c.classList.toggle("on",c.id===b.dataset.t)); });
   $("#pdRate a").onclick=e=>{ e.preventDefault(); $("#yorum").click(); $("#tabs").scrollIntoView({behavior:"smooth"}); };
+  $("#labLink").onclick=e=>{ e.preventDefault(); $('#tabs [data-t="tLab"]').click(); $("#tabs").scrollIntoView({behavior:"smooth"}); };
   const rel=$("#related"); rel.innerHTML=PRODUCTS.filter(x=>x.id!==p.id&&x.need.some(n=>p.need.includes(n))).slice(0,4).map(card).join(""); bindCards(rel);
 }
 
